@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create an Account — Signal &amp; Ledger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EFEFFF',
+        'light-on-primary-tint': '#002682',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-primary-tint': '#1D2C63',
+        'dark-on-primary-tint': '#EFEFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#A4B2F1',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '220ms',
+        'surface-enter': '420ms',
+        'marquee-scroll': '28000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+        'marquee-scroll': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'marquee-scroll': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-reveal {
+      animation: fadeInUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-reveal { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col justify-between p-8" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="max-w-7xl w-full mx-auto flex items-center justify-between">
+    <a href="#main-page" class="flex items-center gap-2.5">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+      </span>
+      <span class="font-headline text-title-lg text-light-on-surface">Signal &amp; Ledger</span>
+    </a>
+    <a href="#main-page" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Back to Dispatches</a>
+  </header>
+
+  <main class="w-full max-w-md mx-auto my-auto py-10 animate-reveal">
+    <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-8 shadow-sm flex flex-col gap-6">
+      <div class="flex flex-col gap-1.5 text-center">
+        <span class="font-mono text-label-sm text-light-primary">FREE MEMBERSHIP</span>
+        <h1 class="font-headline text-headline-lg text-light-on-surface">Create your account</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-balance">Publish analysis, save dispatches, and follow tech &amp; market beats.</p>
+      </div>
+
+      <!-- Social Sign Up -->
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" class="inline-flex items-center justify-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-body text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_circle</span>
+          <span>Google</span>
+        </button>
+        <button type="button" class="inline-flex items-center justify-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-body text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>
+          <span>GitHub</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="h-px flex-1 bg-light-outline-variant"></div>
+        <span class="font-mono text-label-sm text-light-on-surface-variant">OR WITH EMAIL</span>
+        <div class="h-px flex-1 bg-light-outline-variant"></div>
+      </div>
+
+      <form class="flex flex-col gap-4" onsubmit="event.preventDefault();">
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Full name</span>
+          <input type="text" placeholder="Jordan Alvarez" required class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-tint focus:outline-none">
+        </label>
+
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Work email</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 pointer-events-none">mail</span>
+            <input type="email" placeholder="jordan@company.com" inputmode="email" required class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-tint focus:outline-none">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-body text-label-md text-light-on-surface">Password</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 pointer-events-none">lock</span>
+            <input id="signup-password" type="password" placeholder="Minimum 8 characters" autocomplete="new-password" required class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-10 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-tint focus:outline-none">
+            <button type="button" aria-label="Toggle password visibility" onclick="const p = document.getElementById(&#39;signup-password&#39;); p.type = p.type === &#39;password&#39; ? &#39;text&#39; : &#39;password&#39;;" class="absolute right-3 text-light-on-surface-variant hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="font-body text-label-md text-light-on-surface">Primary Beat</span>
+          <select class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-tint focus:outline-none">
+            <option>Reader &amp; Subscriber</option>
+            <option>Markets &amp; Venture Capital</option>
+            <option>Hardware &amp; Semiconductors</option>
+            <option>Fintech &amp; Payments</option>
+            <option>Enterprise Software</option>
+          </select>
+        </label>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span data-design-text-token="label-lg">Create Account</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </form>
+
+      <p class="text-center font-body text-body-sm text-light-on-surface-variant">
+        Already have an account? <a href="#login" class="font-semibold text-light-primary hover:underline">Sign in</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="max-w-7xl w-full mx-auto text-center">
+    <p class="font-body text-body-sm text-light-on-surface-variant">© 2026 Signal &amp; Ledger. Independent tech &amp; business journalism.</p>
+  </footer>
+
+
+</body></html>

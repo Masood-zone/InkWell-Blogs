@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Signal & Ledger design system — light editorial theme
+   Tokens mirror frontend/assets/designs/signal_ledger_design_system.md
+--------------------------------------------------------------------------- */
+
+@theme {
+  /* Primary — cobalt blue */
+  --color-primary: #0037b0;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #1d4ed8;
+  --color-primary-tint: #efefff;
+  --color-on-primary-tint: #002682;
+
+  /* Secondary / tertiary accents */
+  --color-secondary: #4d5b94;
+  --color-secondary-container: #dce1ff;
+  --color-on-secondary-container: #1d2c63;
+  --color-tertiary: #7f2500;
+  --color-tertiary-container: #ffdbcf;
+  --color-on-tertiary-container: #390c00;
+
+  /* Status */
+  --color-success: #15803d;
+  --color-on-success: #ffffff;
+  --color-warning: #b45309;
+  --color-on-warning: #ffffff;
+  --color-danger: #ba1a1a;
+  --color-on-danger: #ffffff;
+  --color-danger-container: #ffdad6;
+  --color-on-danger-container: #93000a;
+
+  /* Surfaces — cool alabaster */
+  --color-background: #faf8ff;
+  --color-surface: #faf8ff;
+  --color-surface-low: #f3f2fe;
+  --color-surface-lowest: #ffffff;
+  --color-surface-container: #ededf9;
+  --color-surface-container-high: #e8e7f3;
+
+  /* Ink & structure */
+  --color-foreground: #1a1b23;
+  --color-muted: #434655;
+  --color-border: #c4c5d7;
+  --color-outline: #747686;
+
+  /* Typography */
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-source-mono), ui-monospace, monospace;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Elevation — soft ambient shadow for floating cards & sticky nav */
+  --shadow-ambient: 0 12px 32px -8px rgb(0 21 81 / 0.08);
+
+  /* Motion */
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-reveal: reveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: white;
+}
+
+/* Material Symbols (loaded via Google Fonts link in layout.tsx) */
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-outline);
+}
+
+/* Respect reduced-motion for CSS animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .animate-ping,
+  .animate-marquee,
+  .animate-reveal {
+    animation: none;
+  }
+}

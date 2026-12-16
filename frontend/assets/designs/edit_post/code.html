@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Post — Signal &amp; Ledger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EFEFFF',
+        'light-on-primary-tint': '#002682',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-primary-tint': '#1D2C63',
+        'dark-on-primary-tint': '#EFEFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#A4B2F1',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '220ms',
+        'surface-enter': '420ms',
+        'marquee-scroll': '28000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+        'marquee-scroll': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'marquee-scroll': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-reveal {
+      animation: fadeInUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-reveal { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Contextual Editor Header (Task Flow) -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-8 h-16 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <a href="#my-posts" class="inline-flex items-center gap-1.5 font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to My Posts</span>
+        </a>
+        <span class="text-light-outline-variant">/</span>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-light-primary-tint text-light-on-primary-tint px-3 py-0.5 font-mono text-label-sm">PUBLISHED · DEC 15, 2026</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-5 py-2 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span data-design-text-token="label-lg">Revert Changes</span>
+        </button>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="document.getElementById(&#39;update-toast&#39;).removeAttribute(&#39;hidden&#39;);" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span data-design-text-token="label-lg">Update Article</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-8 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-reveal">
+    <!-- Left: Focused Editing Canvas -->
+    <section class="lg:col-span-8 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-8 flex flex-col gap-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-light-outline-variant pb-4">
+        <!-- COMPONENT: tabs-with-icon -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+          <div role="tablist" aria-label="Editor views" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container p-1 border border-light-outline-variant">
+            <button role="tab" id="tab-write" aria-selected="true" aria-controls="panel-write" tabindex="0" class="editor-tab inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-body text-label-lg bg-light-surface-container-lowest text-light-primary shadow-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+              <span data-design-text-token="label-lg">Write</span>
+            </button>
+            <button role="tab" id="tab-preview" aria-selected="false" aria-controls="panel-preview" tabindex="-1" class="editor-tab inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-lg">Preview</span>
+            </button>
+          </div>
+        </div>
+
+        <span id="update-toast" hidden class="font-body text-body-sm text-success">Changes published live.</span>
+      </div>
+
+      <!-- Write Panel -->
+      <div role="tabpanel" id="panel-write" aria-labelledby="tab-write" tabindex="0" class="flex flex-col gap-5">
+        <input id="edit-title-input" type="text" value="The Quiet Repricing of Cloud Inference Economics" aria-label="Article headline" class="w-full border-0 border-b border-light-outline-variant bg-transparent px-0 py-3 font-headline text-headline-lg text-light-on-surface focus:border-light-primary focus:ring-0 focus:outline-none">
+        <input type="text" value="Enterprise software margins are recovering faster than Wall Street modeled as custom silicon cuts serving costs by 64%." aria-label="Article subtitle" class="w-full border-0 bg-transparent px-0 py-1 font-body text-body-lg text-light-on-surface-variant focus:ring-0 focus:outline-none">
+        <textarea id="edit-body-input" rows="14" aria-label="Article body" class="w-full rounded bg-light-surface-container-low border border-light-outline-variant p-4 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-tint focus:outline-none">For the past eighteen months, enterprise CFOs treated generative AI compute as an unpredictable tax on gross margins. Every new copilot feature shipped with a quiet warning about inference bills.
+
+That equation is shifting faster than most consensus models reflect. Across twelve public SaaS filings reviewed by Signal &amp; Ledger this quarter, gross margin compression from AI workloads narrowed from 410 basis points to under 140 basis points.
+
+Three structural changes explain the shift:
+1. Quantized routing that sends 70% of classification and extraction calls to compact 8B-parameter models.
+2. Custom inference silicon deployments lowering cost-per-million tokens by 64% year-over-year.
+3. Prompt caching across multi-turn enterprise workflows.</textarea>
+      </div>
+
+      <!-- Preview Panel -->
+      <div role="tabpanel" id="panel-preview" aria-labelledby="tab-preview" tabindex="0" hidden class="flex flex-col gap-4 py-4">
+        <span class="font-mono text-label-sm text-light-primary">LIVE PREVIEW</span>
+        <h2 id="preview-title" class="font-headline text-display-md text-light-on-surface">The Quiet Repricing of Cloud Inference Economics</h2>
+        <p id="preview-body" class="font-body text-body-lg text-light-on-surface-variant max-w-prose whitespace-pre-line"></p>
+      </div>
+    </section>
+
+    <!-- Right: Article Metadata & Danger Zone -->
+    <aside class="lg:col-span-4 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-5">
+      <h2 class="font-headline text-headline-sm text-light-on-surface border-b border-light-outline-variant pb-3">Article Settings</h2>
+
+      <div class="flex flex-col gap-2">
+        <span class="font-body text-label-md text-light-on-surface">Cover Image</span>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-YYInJIu-xXqinUgHOKKG0TwgUBskRApNzFytqU5OE4WzcCL2SBNCKTQ507ZGiwtQLZhpjb7f_HGJc5JfWuwhZPL0RtYqA1veUCcrQH34CUAQdTkzE5LXx9-Xh6LkOhRfHi7A_ezBp3T7VA5V-l_V222capc4p7i1GgKW1r7NjPMNw9myS93_rHHlLbtsqVwheZlV9EGtBhRClkcIg1Mpl6z54TeGpB6AXPrEerNetKTqL5sMuYKYDM80" alt="Article cover preview" class="w-full h-36 object-cover rounded-md border border-light-outline-variant">
+        <button type="button" class="self-start rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-1 font-body text-label-md text-light-on-surface hover:border-light-primary">Replace Image</button>
+      </div>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-body text-label-md text-light-on-surface">Category</span>
+        <select class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-tint focus:outline-none">
+          <option selected>Infrastructure &amp; AI</option>
+          <option>Markets</option>
+          <option>Hardware</option>
+          <option>Fintech</option>
+          <option>Policy</option>
+        </select>
+      </label>
+
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">URL Slug</span>
+        <input type="text" value="repricing-cloud-inference-economics" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary-tint focus:outline-none">
+      </label>
+
+      <div class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+        <span class="font-mono text-label-sm text-light-on-surface-variant">REVISION</span>
+        <span class="font-mono text-label-sm text-light-on-surface tabular-nums">V4 · 7 MIN READ</span>
+      </div>
+
+      <!-- Isolated Destructive Action -->
+      <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-2">
+        <span class="font-body text-label-md text-light-error">Danger Zone</span>
+        <button type="button" class="w-full rounded-full border border-light-error text-light-error px-4 py-2 font-body text-label-lg hover:bg-light-error-container transition-colors duration-state-change">
+          Unpublish &amp; Move to Drafts
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.editor-tab');
+      const panels = [document.getElementById('panel-write'), document.getElementById('panel-preview')];
+      const titleInput = document.getElementById('edit-title-input');
+      const bodyInput = document.getElementById('edit-body-input');
+      const previewTitle = document.getElementById('preview-title');
+      const previewBody = document.getElementById('preview-body');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('bg-light-surface-container-lowest', 'text-light-primary', 'shadow-sm');
+            t.classList.add('text-light-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.add('bg-light-surface-container-lowest', 'text-light-primary', 'shadow-sm');
+          tab.classList.remove('text-light-on-surface-variant');
+          const targetId = tab.getAttribute('aria-controls');
+          if (targetId === 'panel-preview') {
+            previewTitle.textContent = titleInput.value.trim();
+            previewBody.textContent = bodyInput.value.trim();
+          }
+          panels.forEach(p => {
+            if (p.id === targetId) p.removeAttribute('hidden');
+            else p.setAttribute('hidden', '');
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,564 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signal &amp; Ledger — Tech &amp; Business News</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#EFEFFF',
+        'light-on-primary-tint': '#002682',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#1D2C63',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-primary-tint': '#1D2C63',
+        'dark-on-primary-tint': '#EFEFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#A4B2F1',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"Source Sans 3"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '220ms',
+        'surface-enter': '420ms',
+        'marquee-scroll': '28000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+        'marquee-scroll': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'marquee-scroll': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-reveal {
+      animation: fadeInUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .animate-reveal-delay-1 {
+      animation: fadeInUp 420ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+    }
+    .animate-reveal-delay-2 {
+      animation: fadeInUp 420ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-reveal, .animate-reveal-delay-1, .animate-reveal-delay-2, .animate-marquee, .animate-ping {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Header -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-8 h-16 flex items-center justify-between gap-6">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+        </span>
+        <span class="font-headline text-title-lg text-light-on-surface">Signal &amp; Ledger</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
+        <a href="#dispatches" class="font-body text-label-lg text-light-primary">Dispatches</a>
+        <a href="#my-posts" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">My Posts</a>
+        <a href="#create-post" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Write</a>
+        <a href="#profile" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Profile</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="#login" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface px-3 py-1.5 transition-colors duration-state-change">Sign In</a>
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-5 py-2.5 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+          <span data-design-text-token="label-lg">Write Article</span>
+        </button>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCG3MFuYbQjwkmOTAglvvdHehaHXyzMEt3YaustrZbhohk3GwB5Ga6eriGJpALGWFvGL2ZJsHanpw0ibnyDGqouLxhAdpYzxVzuSPgb7XNq8UhzlucanUGaDreBUkOpY1HFUfVnhCikLBMSaa-s66PM2i5QG5Kx7ai0jCG49x6ijeTVqRiNIOXLnm_IEu3vxdQIY1fhPTIbfeWemGHmdLqpb5cB8k31W7auJ8jKEZOxpq5RhBaC" alt="Elena Vance" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Hero Section (Inspired by heireisvault-site.vercel.app) -->
+    <section class="relative overflow-hidden border-b border-light-outline-variant bg-light-surface">
+      <div class="max-w-7xl mx-auto px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 flex flex-col items-start gap-6 animate-reveal">
+          <!-- Live Status Pill -->
+          <div class="inline-flex items-center gap-2.5 rounded-full bg-light-primary-tint border border-light-outline-variant px-3.5 py-1.5">
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Live dispatch" class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-light-primary opacity-60"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-light-primary"></span>
+            </span>
+            <span class="font-mono text-label-sm text-light-on-primary-tint">MORNING BRIEFING · DEC 15, 2026</span>
+          </div>
+
+          <h1 class="font-headline text-display-lg text-light-on-surface text-balance">
+            Tech &amp; <span class="text-light-primary">markets</span>, reported with clarity
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Independent reporting on semiconductor supply chains, enterprise AI economics, fintech infrastructure, and the capital flows shaping modern software.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">Read Today’s Lead</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-6 py-3 font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:border-light-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span data-design-text-token="label-lg">Subscribe Free</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Preview Card (Mirrors reference site's floating UI window) -->
+        <div class="lg:col-span-6 animate-reveal-delay-1">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-lg overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-3 bg-light-surface-container-low border-b border-light-outline-variant">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-light-outline-variant"></span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant ml-2">signalledger.co/briefing/q4-inference</span>
+              </div>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 rounded-full bg-light-primary-tint text-light-on-primary-tint border border-light-outline-variant px-2.5 py-0.5 font-mono text-label-sm">
+                <span data-design-text-token="label-sm">FEATURED</span>
+              </span>
+            </div>
+
+            <div class="p-6 flex flex-col gap-4">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-YYInJIu-xXqinUgHOKKG0TwgUBskRApNzFytqU5OE4WzcCL2SBNCKTQ507ZGiwtQLZhpjb7f_HGJc5JfWuwhZPL0RtYqA1veUCcrQH34CUAQdTkzE5LXx9-Xh6LkOhRfHi7A_ezBp3T7VA5V-l_V222capc4p7i1GgKW1r7NjPMNw9myS93_rHHlLbtsqVwheZlV9EGtBhRClkcIg1Mpl6z54TeGpB6AXPrEerNetKTqL5sMuYKYDM80" alt="Modern glass technology headquarters atrium in crisp morning daylight" class="w-full h-52 object-cover rounded-md border border-light-outline-variant">
+              <div class="flex items-center justify-between gap-4">
+                <span class="font-mono text-label-sm text-light-primary">INFRASTRUCTURE &amp; CAPEX</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">7 MIN READ</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+                The Quiet Repricing of Cloud Inference Economics
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Enterprise software margins are recovering faster than Wall Street modeled as custom silicon and quantized models cut per-token serving costs by 64%.
+              </p>
+              <div class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+                <div class="flex items-center gap-2.5">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCG3MFuYbQjwkmOTAglvvdHehaHXyzMEt3YaustrZbhohk3GwB5Ga6eriGJpALGWFvGL2ZJsHanpw0ibnyDGqouLxhAdpYzxVzuSPgb7XNq8UhzlucanUGaDreBUkOpY1HFUfVnhCikLBMSaa-s66PM2i5QG5Kx7ai0jCG49x6ijeTVqRiNIOXLnm_IEu3vxdQIY1fhPTIbfeWemGHmdLqpb5cB8k31W7auJ8jKEZOxpq5RhBaC" alt="Elena Vance" class="w-7 h-7 rounded-full object-cover border border-light-outline-variant">
+                  <span class="font-body text-label-md text-light-on-surface">Elena Vance</span>
+                </div>
+                <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">DEC 15, 2026</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Topic Marquee Strip (Inspired by heireisvault-site.vercel.app) -->
+    <section aria-label="Coverage beats" class="border-b border-light-outline-variant bg-light-surface-container-low py-4 overflow-hidden">
+      <div class="animate-marquee flex items-center gap-4">
+        <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5 font-mono text-label-sm text-light-on-surface whitespace-nowrap">AI &amp; Infrastructure</span>
+        <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5 font-mono text-label-sm text-light-on-surface whitespace-nowrap">Semiconductors</span>
+        <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5 font-mono text-label-sm text-light-on-surface whitespace-nowrap">Fintech &amp; Payments</span>
+        <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5 font-mono text-label-sm text-light-on-surface whitespace-nowrap">Venture Capital</span>
+        <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5 font-mono text-label-sm text-light-on-surface whitespace-nowrap">Cloud Economics</span>
+        <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5 font-mono text-label-sm text-light-on-surface whitespace-nowrap">Enterprise SaaS</span>
+        <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5 font-mono text-label-sm text-light-on-surface whitespace-nowrap">Antitrust &amp; Policy</span>
+        <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5 font-mono text-label-sm text-light-on-surface whitespace-nowrap">Energy &amp; Compute</span>
+        <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5 font-mono text-label-sm text-light-on-surface whitespace-nowrap">AI &amp; Infrastructure</span>
+        <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5 font-mono text-label-sm text-light-on-surface whitespace-nowrap">Semiconductors</span>
+        <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5 font-mono text-label-sm text-light-on-surface whitespace-nowrap">Fintech &amp; Payments</span>
+        <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5 font-mono text-label-sm text-light-on-surface whitespace-nowrap">Venture Capital</span>
+        <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5 font-mono text-label-sm text-light-on-surface whitespace-nowrap">Cloud Economics</span>
+        <span class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-1.5 font-mono text-label-sm text-light-on-surface whitespace-nowrap">Enterprise SaaS</span>
+      </div>
+    </section>
+
+    <!-- Latest Dispatches + Filter Bar -->
+    <section id="dispatches" class="max-w-7xl mx-auto px-8 py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-label-sm text-light-primary">LATEST DISPATCHES</span>
+          <h2 class="font-headline text-display-md text-light-on-surface mt-1">Today’s Tech &amp; Business Coverage</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter articles by category">
+          <button type="button" data-filter="all" class="filter-chip rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">All</button>
+          <button type="button" data-filter="markets" class="filter-chip rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Markets</button>
+          <button type="button" data-filter="hardware" class="filter-chip rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Hardware</button>
+          <button type="button" data-filter="fintech" class="filter-chip rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Fintech</button>
+          <button type="button" data-filter="policy" class="filter-chip rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface px-4 py-1.5 font-body text-label-md transition-colors duration-state-change">Policy</button>
+        </div>
+      </div>
+
+      <!-- Article Grid -->
+      <div id="article-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch animate-reveal-delay-2">
+        <!-- Card 1 -->
+        <a href="#article-1" data-category="hardware" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="article-card group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col h-full transition-all duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5_gAVskP-v6eBFJA6UnsMCW_aWJmK--loNyaalAm7BhwHns4WRBOrwnSuURxYh3zaR-vzbKIFV7XdP6eX6LcTFPBjg6HNdabJGrnxWTuTWtm8vXY6bDU5sGqMPZWAtpxyMspz6HU8s_rRbwnYPQqBRa_UCtIPluPkHX-eA_KKgrdRrSnHL7neiGh6rVtu8zqica_jfKHIer2OmRAna_gocw7i8nURUTdAVjg7HDWBul0holiQOR5Gq_-wVzpX-RQ" alt="Precision silicon wafer with blue studio reflections" class="w-full h-44 object-cover border-b border-light-outline-variant">
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-label-sm text-light-primary">HARDWARE</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">5 MIN READ</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="headline-sm">
+                Packaging Bottlenecks Reshape 2027 Foundry Roadmaps
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Advanced substrate capacity is now the primary constraint for next-generation accelerator shipments across Asia and Europe.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <span class="font-body text-label-md text-light-on-surface">Marcus Chen</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">DEC 15, 2026</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="#article-2" data-category="fintech" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="article-card group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col h-full transition-all duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiCGB39rL8F2fDAsVevvKrstSXb3lrmAYlw8MRV2BSxvEWKSitLlC66dKfztxQXh1vGj7ddv5YmB6ID1VPYsM5rJ9YQnNIlJrQJkgz0tabvIfGRDrQy7cLau7qYtLPrY7raC-xwqk7RUJ20wO5I4VaCJdyKtaxTl1BhIFgAHv8JWDBRbxYivsTqYE0uwrSiz4BeBvYcC60jZbFkzOwcbPbuHK-VRrYd5gWSBn8vGpsqSxEAHVv0LTfIV6YCAaxeg" alt="Financial district skyline at dawn" class="w-full h-44 object-cover border-b border-light-outline-variant">
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-label-sm text-light-primary">FINTECH</span>
+                <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">6 MIN READ</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="headline-sm">
+                Cross-Border Treasury APIs Gain Ground on Correspondent Banks
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Mid-market CFOs are consolidating multi-currency liquidity onto programmable settlement rails to cut FX spreads.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+              <span class="font-body text-label-md text-light-on-surface">Elena Vance</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">DEC 14, 2026</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="#article-3" data-category="markets" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="article-card group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between h-full transition-all duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-label-sm text-light-primary">MARKETS</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">4 MIN READ</span>
+            </div>
+            <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="headline-sm">
+              Why Late-Stage Enterprise IPOs Are Returning to Dual-Track Filings
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Boards are testing public-market appetite with confidential S-1s while keeping strategic M&amp;A conversations open in parallel.
+            </p>
+            <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-4 mt-2 flex items-center justify-between">
+              <span class="font-mono text-label-sm text-light-on-surface-variant">Q4 TECH IPO INDEX</span>
+              <span class="font-mono text-label-lg text-light-primary tabular-nums">+14.2%</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-4 mt-4 border-t border-light-outline-variant">
+            <span class="font-body text-label-md text-light-on-surface">Nadia Okafor</span>
+            <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">DEC 13, 2026</span>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="#article-4" data-category="policy" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="article-card group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between h-full transition-all duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-label-sm text-light-primary">POLICY</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">8 MIN READ</span>
+            </div>
+            <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="headline-sm">
+              Grid Interconnection Rules Become the New Moat for Data Center Operators
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Regional utility queues now stretch past five years, turning behind-the-meter industrial sites into prized acquisition targets.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 mt-4 border-t border-light-outline-variant">
+            <span class="font-body text-label-md text-light-on-surface">David Lindqvist</span>
+            <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">DEC 12, 2026</span>
+          </div>
+        </a>
+
+        <!-- Card 5 -->
+        <a href="#article-5" data-category="markets" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="article-card group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between h-full transition-all duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-label-sm text-light-primary">MARKETS</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">5 MIN READ</span>
+            </div>
+            <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="headline-sm">
+              Vertical SaaS Benchmarks: Net Retention Stabilizes at 112%
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Embedded workflow tools in logistics and construction continue to outperform horizontal seat-based software on expansion revenue.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 mt-4 border-t border-light-outline-variant">
+            <span class="font-body text-label-md text-light-on-surface">Elena Vance</span>
+            <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">DEC 11, 2026</span>
+          </div>
+        </a>
+
+        <!-- Card 6 -->
+        <a href="#article-6" data-category="fintech" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="article-card group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between h-full transition-all duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-label-sm text-light-primary">FINTECH</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">4 MIN READ</span>
+            </div>
+            <h3 class="font-headline text-headline-sm text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="headline-sm">
+              Real-Time Underwriting Moves Into Commercial Equipment Leasing
+            </h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Lenders are connecting directly to ERP and bank-feed telemetry to approve six-figure industrial credit lines in under two hours.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-4 mt-4 border-t border-light-outline-variant">
+            <span class="font-body text-label-md text-light-on-surface">Marcus Chen</span>
+            <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">DEC 10, 2026</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Newsletter Callout Band -->
+    <section class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-7xl mx-auto px-8 py-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div class="max-w-xl flex flex-col gap-2">
+          <span class="font-mono text-label-sm text-light-primary">DAILY BRIEFING</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface">Get the morning tech &amp; markets ledger in your inbox</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">One concise briefing every weekday at 7:00 AM ET. Zero noise, unsubscribe anytime.</p>
+        </div>
+        <form class="w-full max-w-md flex flex-col sm:flex-row items-stretch sm:items-center gap-3" onsubmit="event.preventDefault();">
+          <input type="email" placeholder="you@company.com" aria-label="Work email address" class="flex-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary-tint focus:outline-none">
+          <button type="submit" class="rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap">
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared App Footer -->
+  <footer class="border-t border-light-outline-variant bg-light-surface">
+    <div class="max-w-7xl mx-auto px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">analytics</span>
+          </span>
+          <span class="font-headline text-title-md text-light-on-surface">Signal &amp; Ledger</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Independent tech and business news for founders, engineers, and capital allocators.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <span class="font-body text-label-md text-light-on-surface">Sections</span>
+        <a href="#dispatches" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Markets</a>
+        <a href="#dispatches" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Hardware &amp; AI</a>
+        <a href="#dispatches" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Fintech</a>
+        <a href="#dispatches" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Policy</a>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <span class="font-body text-label-md text-light-on-surface">Contributors</span>
+        <a href="#create-post" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Write a Post</a>
+        <a href="#my-posts" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">My Posts</a>
+        <a href="#profile" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Author Profile</a>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <span class="font-body text-label-md text-light-on-surface">Account</span>
+        <a href="#login" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Sign In</a>
+        <a href="#create-account" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">Create an Account</a>
+      </div>
+    </div>
+    <div class="border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
+        <p class="font-body text-body-sm text-light-on-surface-variant">© 2026 Signal &amp; Ledger. All rights reserved.</p>
+        <p class="font-mono text-label-sm text-light-on-surface-variant">EDITION · US &amp; EUROPE</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.article-card');
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const filter = chip.getAttribute('data-filter');
+          chips.forEach(c => {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          });
+          chip.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+          cards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
