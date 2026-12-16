@@ -1,7 +1,9 @@
 import axios from "axios";
 
-export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3002";
+// In Vercel services mode the backend is internal and reached via the
+// /api rewrite on the same origin, so an empty baseURL (relative URLs) works.
+// Locally (two dev servers) set NEXT_PUBLIC_API_URL=http://localhost:3002.
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 export const api = axios.create({
   baseURL: API_URL,
